@@ -2,182 +2,74 @@
 @import "tw-animate-css";
 
 @theme inline {
-  --font-sans: var(--font-poppins), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-oswald), sans-serif;
-  --font-mono: var(--font-jetbrains-mono), monospace;
-
-  --color-primary: #00BD7D;
-  --color-secondary: #00BD7D;
-  --color-success: #16A34A;
-  --color-warning: #D97706;
-  --color-danger: #DC2626;
-  --color-surface: #FFFFFF;
-  --color-text: #111827;
-  --color-text-muted: #4B5563;
-  --color-slab-border: #0F172A;
-  --color-bg-back: #F8FAFC;
-
-  --animate-pulse-slow: pulse-slow 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-reveal-up: reveal-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  
-  @keyframes pulse-slow {
-    0%, 100% {
-      opacity: 0.15;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.25;
-      transform: scale(1.05);
-    }
-  }
-
-  @keyframes reveal-up {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
-/* Custom Scrollbar for Light theme */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #F1F5F9;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border: 2px solid #F1F5F9;
-  border-radius: 6px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
-}
-
-/* Smooth Scrolling & Globals */
 html {
   scroll-behavior: smooth;
-  background-color: #F8FAFC;
+  background-color: #0a0a0a;
+  color: #fafafa;
 }
 
 body {
-  font-family: var(--font-poppins), sans-serif;
-  color: #111827;
+  font-family: var(--font-sans);
 }
 
-/* Utilities for scroll reveal */
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, opacity;
+/* Monochrome architectural scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-.reveal-on-scroll.active {
-  opacity: 1;
-  transform: translateY(0);
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
 }
 
-/* perspective-container for 3D layout components */
-.perspective-container {
-  perspective: 1000px;
-  perspective-origin: 50% 25%;
-  position: relative;
-  overflow: hidden;
+::-webkit-scrollbar-thumb {
+  background: #333333;
 }
 
-/* 3D perspective grids (receding grid effect) */
-.perspective-grid-plane {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 200%;
-  height: 200%;
-  margin-left: -100%;
-  background-size: 50px 50px;
-  background-image: 
-    linear-gradient(to right, rgba(0, 189, 125, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 189, 125, 0.07) 1px, transparent 1px);
-  transform: rotateX(65deg) translateY(-25%) translateZ(-50px);
-  transform-origin: 50% 0%;
-  pointer-events: none;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 70%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 70%);
+::-webkit-scrollbar-thumb:hover {
+  background: #666666;
 }
 
-/* Custom isometric slab card styles */
-.isometric-slab {
-  background-color: #FFFFFF;
-  border: 2px solid #0F172A;
-  box-shadow: 4px 4px 0px 0px #00BD7D;
-  transform: translate(0, 0);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+/* Subtle crisp hairline grid texture for monochrome hero */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
-.isometric-slab:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 7px 7px 0px 0px #00BD7D;
+.architectural-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(10, 10, 10, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
-.isometric-slab:active {
-  transform: translate(1px, 1px);
-  box-shadow: 2px 2px 0px 0px #00BD7D;
+/* Smooth reveal helper */
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.isometric-slab-success {
-  background-color: #FFFFFF;
-  border: 2px solid #0F172A;
-  box-shadow: 4px 4px 0px 0px #16A34A;
-  transform: translate(0, 0);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+.animate-fade-up {
+  animation: fadeUpIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.isometric-slab-success:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 7px 7px 0px 0px #16A34A;
-}
-
-/* Heavy display title stroke effect if desired */
-.thick-title-shadow {
-  text-shadow: 2px 2px 0px #00BD7D;
-}
-
-.thick-border-button {
-  border: 2px solid #0F172A;
-  box-shadow: 3px 3px 0px 0px #00BD7D;
-  transition: all 0.15s ease-out;
-}
-
-.thick-border-button:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0px 0px #00BD7D;
-}
-
-.thick-border-button:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0px 0px #00BD7D;
-}
-
-.thick-border-button-secondary {
-  border: 2px solid #0F172A;
-  box-shadow: 3px 3px 0px 0px #0F172A;
-  transition: all 0.15s ease-out;
-}
-
-.thick-border-button-secondary:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0px 0px #0F172A;
-}
-
-.thick-border-button-secondary:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0px 0px #0F172A;
+/* Hide default cursor on desktop when CustomCursor is active */
+@media (pointer: fine) {
+  .cursor-none-desktop,
+  .cursor-none-desktop * {
+    cursor: none !important;
+  }
 }

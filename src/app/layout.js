@@ -1,39 +1,48 @@
-import { Poppins, Oswald, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import CustomCursor from "@/components/CustomCursor";
 import "./globals.css";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const oswald = Oswald({
-  variable: "--font-oswald",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
   subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600", "700"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+});
+
+const inter = Inter({
+  variable: "--font-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+  variable: "--font-mono",
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata = {
-  title: "Savanth Sanju | Portfolio - B.Tech IT Student & Developer",
-  description: "Portfolio of Savanth Sanju, a B.Tech Information Technology student at CUSAT. Focused on React, Next.js, Tailwind CSS, AI integrations, and full-stack web development.",
+  title: "Savanth Sanju — Software Engineer (Full-Stack, Backend & Cloud)",
+  description:
+    "Portfolio of Savanth Sanju, B.Tech IT undergraduate at CUSAT (2028) and Software Engineer building scalable full-stack systems with Django REST Framework, Next.js, TypeScript, PostgreSQL, and AWS.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${oswald.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      className={`${spaceGrotesk.variable} ${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
-      <body className="bg-[#F8FAFC] text-[#111827] font-sans antialiased overflow-x-hidden selection:bg-[#00BD7D]/30 selection:text-[#0F172A]">
+      <body className="bg-[#0A0A0A] text-[#FAFAFA] font-sans antialiased overflow-x-hidden selection:bg-white selection:text-black">
+        <CustomCursor />
         {children}
       </body>
     </html>
   );
 }
-
